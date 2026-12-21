@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Change this to your own domain when you change `url` in src/site.config.ts.
+Sitemap: https://shareware.pixelraider.com/sitemap-index.xml
