@@ -1,0 +1,131 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { getReleases } from '../../lib/releases';
+import { formatDate, isoDate, versionAnchor } from '../../lib/format';
+import { site } from '../../site.config';
+
+const releases = await getReleases();
+const rendered = await Promise.all(releases.map(async (release) => ({ release, ...(await render(release)) })));
+---
+
+<Base
+  title="Changelog"
+  description={`Every ${site.product.name} release, newest first: what was added, changed and fixed in each version.`}
+  crumbs={[{ name: 'Changelog', path: '/changelog/' }]}
+>
+  <section class="section page-head" aria-labelledby="changelog-title">
+    <div class="wrap split">
+      <div class="split__text">
+        <h1 id="changelog-title" class="page-title">Changelog</h1>
+      </div>
+      <div class="split__text">
+        <p class="lede">Every {site.product.name} release, newest first. Version numbers follow the usual pattern: the last number is for fixes, the middle one for new features.</p>
+        <p><a class="more" href="/changelog/rss.xml">Follow along with RSS <span aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="releases">
+    {
+      rendered.map(({ release, Content }, i) => (
+        <article class="release" id={versionAnchor(release.data.version)} aria-labelledby={`${versionAnchor(release.data.version)}-title`}>
+          <div class="wrap">
+            <div class="split release__row">
+              <header class="release__head">
+                <h2 class="release__version" id={`${versionAnchor(release.data.version)}-title`}>
+                  <span class="visually-hidden">Version </span>
+                  {release.data.version}
+                </h2>
+                <p class="release__date">
+                  <time datetime={isoDate(release.data.date)}>{formatDate(release.data.date)}</time>
+                  {i === 0 && <span class="release__latest">Latest</span>}
+                </p>
+              </header>
+              <div class="release__body">
+                <p class="release__summary">{release.data.summary}</p>
+                <Prose prefix={versionAnchor(release.data.version)}>
+                  <Content />
+                </Prose>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .releases {
+    padding-bottom: var(--section-space);
+  }
+
+  .release {
+    scroll-margin-top: var(--space-md);
+  }
+
+  .release__row {
+    padding-block: var(--space-xl);
+    border-top: var(--rule-hair) solid var(--color-rule);
+  }
+
+  .release:first-child .release__row {
+    border-top: var(--rule-thick) solid var(--color-ink);
+  }
+
+  .release:target .release__version {
+    text-decoration: underline;
+    text-decoration-color: var(--color-block);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.15em;
+  }
+
+  .release__head {
+    display: grid;
+    gap: var(--space-2xs);
+    align-content: start;
+  }
+
+  .release__version {
+    font-family: var(--font-mono);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .release__date {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2xs);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+  }
+
+  .release__latest {
+    padding: 0.15em 0.5em;
+    border-radius: var(--radius-sm);
+    background: var(--color-block);
+    color: var(--color-block-ink);
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .release__body {
+    display: grid;
+    gap: var(--space-sm);
+    min-width: 0;
+  }
+
+  .release__summary {
+    font-size: var(--text-md);
+    line-height: 1.45;
+    max-width: var(--measure);
+  }
+</style>

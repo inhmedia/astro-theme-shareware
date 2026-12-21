@@ -1,0 +1,78 @@
+# Questions and answers. `page` decides where each one shows: home or pricing.
+# Answers are plain text, because they're also published word for word as
+# FAQPage structured data.
+
+- id: trial
+  page: home
+  question: Is the free version a trial?
+  answer: >-
+    No. The free version has every feature and never expires. It's for personal
+    and non-commercial use. If you use Hawser for work, buy a Registered
+    licence: that's what pays for the next release.
+
+- id: admin
+  page: home
+  question: Does Hawser need admin rights?
+  answer: >-
+    Only to see or stop processes that belong to other users, such as a
+    database running as a system service. Hawser asks when it needs to, and
+    works without it for everything you started yourself.
+
+- id: network
+  page: home
+  question: What does it send over the network?
+  answer: >-
+    Nothing, unless you turn on update checks. Then it downloads one small
+    version file once a day. There's no account, no analytics and no crash
+    reporting.
+
+- id: docker
+  page: home
+  question: Does it work with Docker?
+  answer: >-
+    Yes. Ports published by a container show the container's name, and Free
+    port stops that container rather than the Docker engine.
+
+- id: cli
+  page: home
+  question: Is there a command-line version?
+  answer: >-
+    Yes, it's in the same download. hawser ls lists ports, hawser free 3000
+    frees one and hawser run wraps your dev server. It reads the same
+    hawser.toml as the app.
+
+- id: commercial
+  page: pricing
+  question: What counts as commercial use?
+  answer: >-
+    Using Hawser as part of paid work, whether you're employed, freelancing or
+    running your own company. Side projects, study and unpaid open-source work
+    are personal use.
+
+- id: updates
+  page: pricing
+  question: Which updates does a licence include?
+  answer: >-
+    Every 2.x release. When version 3 arrives you can keep using 2.x for as long
+    as you like, or upgrade at half the new price.
+
+- id: machines
+  page: pricing
+  question: Can I move my licence to a new machine?
+  answer: >-
+    Yes. Remove it from the old machine in Hawser's About window and enter it on
+    the new one. If the old machine is gone, write to us and we'll reset it.
+
+- id: site
+  page: pricing
+  question: What counts as a site?
+  answer: >-
+    One company or organisation in one location, up to 50 people. If you have
+    more people or several offices, get in touch and we'll agree a fair price.
+
+- id: refunds
+  page: pricing
+  question: Can I get a refund?
+  answer: >-
+    Yes, within 30 days of buying, for any reason. Reply to your receipt email
+    and say so.

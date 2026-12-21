@@ -1,0 +1,112 @@
+---
+/**
+ * Testimonials. Real quotes only. While there are none, a clearly labelled
+ * placeholder shows instead: a blank, ruled disk label waiting to be filled.
+ */
+import type { Quote } from '../data/home';
+
+interface Props {
+  quotes: Quote[];
+}
+
+const { quotes } = Astro.props;
+---
+
+{
+  quotes.length > 0 ? (
+    <div class="quotes">
+      {quotes.map((q) => (
+        <figure class="quote">
+          <blockquote class="quote__text">
+            <p>{q.quote}</p>
+          </blockquote>
+          <figcaption class="quote__who">
+            <span class="quote__name">{q.name}</span>
+            <span class="quote__role">{q.role}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  ) : (
+    <div class="slot">
+      <p class="slot__tag">Placeholder · no quotes yet</p>
+      <p class="slot__text">
+        This space is for a real quote from a real user, with their permission. Add it to <code>testimonials.quotes</code>{' '}
+        in <code>src/data/home.ts</code>, or hide this section there.
+      </p>
+      <p class="slot__lines" aria-hidden="true" />
+    </div>
+  )
+}
+
+<style>
+  .quotes {
+    display: grid;
+    gap: var(--space-xl);
+  }
+
+  .quote {
+    display: grid;
+    gap: var(--space-sm);
+    padding-left: var(--space-md);
+    border-left: var(--rule-thick) solid var(--color-block);
+  }
+
+  .quote__text {
+    font-size: var(--text-md);
+    line-height: 1.45;
+  }
+
+  .quote__who {
+    display: grid;
+    font-size: var(--text-sm);
+  }
+
+  .quote__name {
+    font-weight: var(--weight-strong);
+  }
+
+  .quote__role {
+    color: var(--color-muted);
+  }
+
+  /* The placeholder: a blank ruled label with a dashed edge. */
+  .slot {
+    display: grid;
+    gap: var(--space-xs);
+    padding: var(--space-md);
+    border: var(--rule-hair) dashed var(--color-rule-2);
+    border-radius: var(--radius-md);
+    background: var(--color-label);
+  }
+
+  .slot__tag {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .slot__text {
+    font-size: var(--text-sm);
+    color: var(--color-ink-2);
+    max-width: 56ch;
+  }
+
+  .slot__text code {
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+  }
+
+  .slot__lines {
+    height: calc(var(--label-line) * 3);
+    background-image: linear-gradient(
+      to bottom,
+      transparent calc(var(--label-line) - 1px),
+      var(--color-label-rule) calc(var(--label-line) - 1px)
+    );
+    background-size: 100% var(--label-line);
+  }
+</style>

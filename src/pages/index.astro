@@ -1,0 +1,263 @@
+---
+import { Image } from 'astro:assets';
+import { getList } from '../lib/collections';
+import Base from '../layouts/Base.astro';
+import Disk from '../components/Disk.astro';
+import Shot from '../components/Shot.astro';
+import Readme from '../components/Readme.astro';
+import QuoteSlot from '../components/QuoteSlot.astro';
+import PriceList from '../components/PriceList.astro';
+import Faq from '../components/Faq.astro';
+import SpecList from '../components/SpecList.astro';
+import { home } from '../data/home';
+import { site } from '../site.config';
+import { getLatestRelease } from '../lib/releases';
+import { formatShortDate, isoDate, versionAnchor } from '../lib/format';
+import { ids, softwareNode } from '../lib/schema';
+
+const latest = await getLatestRelease();
+const version = latest.data.version;
+const features = await getList('features');
+const tiers = await getList('tiers');
+const faq = (await getList('faq')).filter((item) => item.data.page === 'home');
+const requirements = (await getList('requirements')).map((r) => r.data);
+const { hero, testimonials } = home;
+const showQuotes = testimonials.quotes.length > 0 || testimonials.showPlaceholder;
+---
+
+<Base
+  title={home.seo.title}
+  description={home.seo.description}
+  faq={faq}
+  about={ids.software}
+  schema={[softwareNode({ release: latest, tiers, screenshot: hero.shot.src.src })]}
+>
+  <!-- Hero: the claim on the left, the app on the right. -->
+  <section class="section hero" aria-labelledby="hero-title">
+    <div class="wrap split split--center">
+      <div class="split__text hero__text">
+        <h1 id="hero-title" class="hero__title">{hero.heading}</h1>
+        <p class="lede">{hero.lede}</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="/#download">{site.product.downloadLabel}</a>
+          <a class="btn btn--outline" href={hero.secondary.href}>{hero.secondary.label}</a>
+        </div>
+        <p class="hero__meta">
+          <a href={`/changelog/#${versionAnchor(version)}`}>Version {version}</a>
+          <span><time datetime={isoDate(latest.data.date)}>{formatShortDate(latest.data.date)}</time></span>
+          <span>{site.product.downloadSize}</span>
+          <span>{site.product.platforms.join(', ')}</span>
+        </p>
+      </div>
+      <Shot
+        src={hero.shot.src}
+        alt={hero.shot.alt}
+        caption={hero.shot.caption}
+        sizes="(min-width: 78rem) 700px, (min-width: 60rem) 56vw, 92vw"
+        priority
+      />
+    </div>
+  </section>
+
+  <!-- What it does: the floppy panels, text on the right. -->
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="wrap split split--flip">
+      <div class="split__text split__sticky">
+        <h2 id="features-title" class="section__title">{home.features.heading}</h2>
+        <p class="lede">{home.features.intro}</p>
+      </div>
+      <div class="disks">
+        {
+          features.map((feature, i) => (
+            <Disk number={i + 1} total={features.length} title={feature.data.title} text={feature.data.text} />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- A closer look: the inspector, with numbered notes. -->
+  <section class="section" aria-labelledby="inspector-title">
+    <div class="wrap split split--center">
+      <div class="split__text">
+        <h2 id="inspector-title" class="section__title">{home.inspector.heading}</h2>
+        <p class="lede">{home.inspector.intro}</p>
+        <ol class="notes">
+          {home.inspector.notes.map((note) => <li>{note.text}</li>)}
+        </ol>
+      </div>
+      <Shot
+        src={home.inspector.shot.src}
+        alt={home.inspector.shot.alt}
+        caption={home.inspector.shot.caption}
+        sizes="(min-width: 78rem) 640px, (min-width: 60rem) 56vw, 92vw"
+        widths={[480, 720, 960, 1420]}
+        markers={home.inspector.notes}
+      />
+    </div>
+  </section>
+
+  <!-- How it works: the README. -->
+  <section class="section" aria-labelledby="how-title">
+    <div class="wrap split split--flip">
+      <div class="split__text split__sticky">
+        <h2 id="how-title" class="section__title">{home.howItWorks.heading}</h2>
+        <p class="lede">{home.howItWorks.intro}</p>
+      </div>
+      <Readme file={home.howItWorks.file} meta={`${site.product.name} ${version}`} steps={home.howItWorks.steps} />
+    </div>
+  </section>
+
+  {
+    showQuotes && (
+      <section class="section section--tight" aria-labelledby="quotes-title">
+        <div class="wrap split">
+          <div class="split__text">
+            <h2 id="quotes-title" class="section__title">
+              {testimonials.heading}
+            </h2>
+          </div>
+          <QuoteSlot quotes={testimonials.quotes} />
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Pricing: the order form on the left, the deal on the right. -->
+  <section class="section" id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap split split--flip">
+      <div class="split__text split__sticky">
+        <h2 id="pricing-title" class="section__title">{home.pricing.heading}</h2>
+        <p class="lede">{home.pricing.intro}</p>
+        <p>
+          <a class="more" href={home.pricing.more.href}>{home.pricing.more.label} <span aria-hidden="true">→</span></a>
+        </p>
+      </div>
+      <PriceList tiers={tiers} />
+    </div>
+  </section>
+
+  <!-- Questions. -->
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap split">
+      <div class="split__text split__sticky">
+        <h2 id="faq-title" class="section__title">{home.faq.heading}</h2>
+        <p class="lede">
+          {home.faq.intro}{' '}
+          <a class="more" href={home.faq.more.href}>{home.faq.more.label} <span aria-hidden="true">→</span></a>
+        </p>
+      </div>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <!-- Download: the disk, the button, the requirements. -->
+  <section class="section download" id="download" aria-labelledby="download-title">
+    <div class="wrap split split--flip split--even split--center">
+      <div class="split__text">
+        <h2 id="download-title" class="section__title">{home.download.heading.replace('{version}', version)}</h2>
+        <p class="lede">{home.download.text}</p>
+        <div class="actions">
+          <a class="btn btn--primary" href={site.product.downloadUrl}>{site.product.downloadLabel}</a>
+          <a class="more" href={`/changelog/#${versionAnchor(version)}`}>What’s new in {version} <span aria-hidden="true">→</span></a>
+        </div>
+        <h3 class="download__specs-title">{home.download.requirementsHeading}</h3>
+        <SpecList items={requirements} />
+      </div>
+      <div class="download__art">
+        <Image src={home.download.art.src} alt={home.download.art.alt} widths={[360, 540, 720, 1000]} sizes="(min-width: 60rem) 30rem, 80vw" />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-block: var(--section-space) calc(var(--section-space) * 1.25);
+  }
+
+  .hero__title {
+    font-size: var(--text-display);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs) var(--space-2xs);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero__meta > * {
+    white-space: nowrap;
+  }
+
+  /* The separator travels with the item after it, so no line ends on a dot. */
+  .hero__meta > * + *::before {
+    content: '·' / '';
+    margin-right: var(--space-2xs);
+    color: var(--color-muted);
+  }
+
+  .hero__meta a {
+    color: var(--color-ink-2);
+  }
+
+  .disks {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-md);
+  }
+
+  .notes {
+    display: grid;
+    gap: var(--space-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: note;
+  }
+
+  .notes li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-sm);
+    align-items: baseline;
+    counter-increment: note;
+  }
+
+  .notes li::before {
+    content: counter(note);
+    display: grid;
+    place-items: center;
+    width: 1.625rem;
+    height: 1.625rem;
+    border-radius: 50%;
+    background: var(--color-ink);
+    color: var(--color-label);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    line-height: 1;
+    transform: translateY(0.3em);
+  }
+
+  .download {
+    background: var(--color-paper-2);
+    padding-block: calc(var(--section-space) * 1.25);
+  }
+
+  .download__specs-title {
+    margin-top: var(--space-md);
+    font-size: var(--text-md);
+  }
+
+  .download__art {
+    justify-self: center;
+    width: min(100%, 30rem);
+  }
+</style>

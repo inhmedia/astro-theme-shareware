@@ -1,0 +1,167 @@
+---
+/**
+ * Pricing tiers as an order form: one ruled row per tier, a dotted leader
+ * from the name to the price, what's included, and one button.
+ */
+import type { CollectionEntry } from 'astro:content';
+import { formatPrice } from '../lib/format';
+
+interface Props {
+  tiers: CollectionEntry<'tiers'>[];
+  /** Give each row an id (the tier id), so /pricing/#registered links work. */
+  anchors?: boolean;
+  /** Heading level for tier names. */
+  level?: 'h2' | 'h3';
+}
+
+const { tiers, anchors = false, level = 'h3' } = Astro.props;
+const Heading = level;
+---
+
+<ol class="prices">
+  {
+    tiers.map((tier) => (
+      <li class="price" id={anchors ? tier.id : undefined}>
+        <div class="price__line">
+          <Heading class="price__name">{tier.data.name}</Heading>
+          <span class="price__leader" aria-hidden="true" />
+          <p class="price__amount">
+            <span class="price__figure">{formatPrice(tier.data.price, tier.data.currency)}</span>
+            {tier.data.per && <span class="price__per">{tier.data.per}</span>}
+          </p>
+        </div>
+        <p class="price__audience">{tier.data.audience}</p>
+        <ul class="price__includes">
+          {tier.data.includes.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+        <a class="btn btn--outline price__cta" href={tier.data.cta.href}>
+          {tier.data.cta.label}
+        </a>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .prices {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--rule-thick) solid var(--color-ink);
+  }
+
+  .price {
+    display: grid;
+    gap: var(--space-xs);
+    padding-block: var(--space-lg);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+    scroll-margin-top: var(--space-lg);
+  }
+
+  .price:target {
+    background: linear-gradient(to right, var(--color-paper-2), var(--color-paper));
+  }
+
+  /* Narrowest screens: the price drops under the name. From 24rem up, a dotted
+     leader runs from the name to the price, like an order form. */
+  .price__line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-3xs) var(--space-xs);
+    min-width: 0;
+  }
+
+  @media (min-width: 24rem) {
+    .price__line {
+      flex-wrap: nowrap;
+    }
+  }
+
+  .price__name {
+    font-size: var(--text-lg);
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .price__leader {
+    display: none;
+    flex: 1 1 1rem;
+    min-width: 1rem;
+    border-bottom: var(--rule-thick) dotted var(--color-rule-2);
+    transform: translateY(-0.3em);
+  }
+
+  .price__amount {
+    display: flex;
+    flex-basis: 100%;
+    align-items: baseline;
+    gap: 0.4em;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 24rem) {
+    .price__leader {
+      display: block;
+    }
+    .price__amount {
+      flex-basis: auto;
+    }
+  }
+
+  .price__figure {
+    font-family: var(--font-display);
+    font-weight: var(--weight-display);
+    font-size: var(--text-lg);
+    line-height: 1.1;
+    letter-spacing: var(--tracking-heading);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .price__per {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+  }
+
+  .price__audience {
+    color: var(--color-ink-2);
+    max-width: 52ch;
+  }
+
+  .price__includes {
+    display: grid;
+    gap: var(--space-3xs) var(--space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-sm);
+  }
+
+  @media (min-width: 40rem) {
+    .price__includes {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+
+  .price__includes li {
+    display: flex;
+    gap: 0.6ch;
+  }
+
+  .price__includes li::before {
+    content: '[x]' / '';
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.95;
+    color: var(--color-block);
+  }
+
+  .price__cta {
+    justify-self: start;
+    margin-top: var(--space-2xs);
+  }
+</style>

@@ -1,0 +1,107 @@
+---
+/**
+ * A feature panel drawn as a 3.5" floppy disk: plastic body with a chamfered
+ * corner, a metal shutter, and a ruled paper label that carries the text.
+ * Every line of label text sits on a ruled line (--label-line).
+ */
+interface Props {
+  number: number;
+  total: number;
+  title: string;
+  text: string;
+  /** Heading level for the title, to keep the page outline in order. */
+  level?: 'h2' | 'h3';
+}
+
+const { number, total, title, text, level = 'h3' } = Astro.props;
+const Heading = level;
+---
+
+<article class="disk">
+  <div class="disk__shutter" aria-hidden="true"><span class="disk__slot"></span></div>
+  <div class="disk__label">
+    <p class="disk__no">Disk {number} of {total}</p>
+    <Heading class="disk__title">{title}</Heading>
+    <p class="disk__text">{text}</p>
+  </div>
+</article>
+
+<style>
+  .disk {
+    --pad: clamp(0.75rem, 4%, 1.125rem);
+    --chamfer: 1.25rem;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: var(--space-sm);
+    min-width: 0;
+    padding: 0 var(--pad) var(--pad);
+    border-radius: var(--radius-md);
+    background: linear-gradient(to bottom, var(--color-block-3), var(--color-block));
+    clip-path: polygon(0 0, calc(100% - var(--chamfer)) 0, 100% var(--chamfer), 100% 100%, 0 100%);
+  }
+
+  /* The metal shutter, sitting in its recessed track at the top edge. */
+  .disk__shutter {
+    position: relative;
+    justify-self: center;
+    width: 48%;
+    aspect-ratio: 40 / 24;
+    background: linear-gradient(to right, var(--color-metal), var(--color-metal-2));
+    box-shadow: 0 0 0 0.375rem var(--color-block-2);
+  }
+
+  .disk__slot {
+    position: absolute;
+    top: 16%;
+    right: 17%;
+    width: 17%;
+    height: 64%;
+    border-radius: 2px;
+    background: var(--color-metal-slot);
+  }
+
+  /* The paper label: ruled every --label-line, with an ink band at the top. */
+  .disk__label {
+    display: flex;
+    flex-direction: column;
+    padding: 0 var(--space-sm) var(--label-line);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-label);
+    background-image: linear-gradient(
+      to bottom,
+      transparent calc(var(--label-line) - 1px),
+      var(--color-label-rule) calc(var(--label-line) - 1px)
+    );
+    background-size: 100% var(--label-line);
+    color: var(--color-ink);
+  }
+
+  .disk__label > * {
+    line-height: var(--label-line);
+  }
+
+  .disk__no {
+    margin-inline: calc(-1 * var(--space-sm));
+    padding-inline: var(--space-sm);
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    background: var(--color-ink);
+    color: var(--color-label);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .disk__title {
+    font-size: var(--text-md);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .disk__text {
+    font-size: var(--text-sm);
+    color: var(--color-ink-2);
+  }
+</style>

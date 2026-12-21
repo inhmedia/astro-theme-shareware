@@ -1,0 +1,36 @@
+---
+/** The little floppy used as the logo mark. Colours come from tokens via CSS. */
+interface Props {
+  size?: number;
+}
+const { size = 22 } = Astro.props;
+---
+
+<svg class="disk-mark" width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <path class="disk-mark__body" d="M4 6.5A2.5 2.5 0 0 1 6.5 4h17L28 8.5v17a2.5 2.5 0 0 1-2.5 2.5h-19A2.5 2.5 0 0 1 4 25.5z"></path>
+  <rect class="disk-mark__metal" x="10" y="4" width="11" height="8"></rect>
+  <rect class="disk-mark__slot" x="16.5" y="5.5" width="2.5" height="5"></rect>
+  <rect class="disk-mark__label" x="7.5" y="15" width="17" height="11" rx="1"></rect>
+  <rect class="disk-mark__band" x="7.5" y="15" width="17" height="3" rx="1"></rect>
+</svg>
+
+<style>
+  .disk-mark {
+    flex: none;
+  }
+  .disk-mark__body {
+    fill: var(--color-block);
+  }
+  .disk-mark__metal {
+    fill: var(--color-metal);
+  }
+  .disk-mark__slot {
+    fill: var(--color-metal-slot);
+  }
+  .disk-mark__label {
+    fill: var(--color-label);
+  }
+  .disk-mark__band {
+    fill: var(--color-ink);
+  }
+</style>

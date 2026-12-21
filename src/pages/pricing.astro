@@ -1,0 +1,177 @@
+---
+import { getList } from '../lib/collections';
+import Base from '../layouts/Base.astro';
+import PriceList from '../components/PriceList.astro';
+import Faq from '../components/Faq.astro';
+import { pricing, type Cell } from '../data/pricing';
+import { getLatestRelease } from '../lib/releases';
+import { ids, softwareNode } from '../lib/schema';
+import { formatPrice } from '../lib/format';
+import screenshot from '../assets/screenshot-ports.png';
+
+const latest = await getLatestRelease();
+const tiers = await getList('tiers');
+const faq = (await getList('faq')).filter((item) => item.data.page === 'pricing');
+const byId = new Map(tiers.map((tier) => [tier.id, tier]));
+const columns = pricing.compare.columns.map((id) => {
+  const tier = byId.get(id);
+  if (!tier) throw new Error(`src/data/pricing.ts lists a tier "${id}" that isn't in src/content/tiers.yaml.`);
+  return tier;
+});
+
+const describe = (value: Cell) => (value === true ? 'Included' : value === false ? 'Not included' : value);
+---
+
+<Base
+  title={pricing.seo.title}
+  description={pricing.seo.description}
+  crumbs={[{ name: 'Pricing', path: '/pricing/' }]}
+  faq={faq}
+  about={ids.software}
+  schema={[softwareNode({ release: latest, tiers, screenshot: screenshot.src })]}
+>
+  <section class="section page-head" aria-labelledby="pricing-title">
+    <div class="wrap split">
+      <div class="split__text split__sticky">
+        <h1 id="pricing-title" class="page-title">{pricing.heading}</h1>
+        <p class="lede">{pricing.intro}</p>
+      </div>
+      <PriceList tiers={tiers} anchors level="h2" />
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="compare-title">
+    <div class="wrap">
+      <h2 id="compare-title" class="section__title compare__title">{pricing.compare.heading}</h2>
+      <table class="compare">
+        <caption class="visually-hidden">What each edition of Hawser includes</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">Feature</span></th>
+            {
+              columns.map((tier) => (
+                <th scope="col">
+                  <span class="compare__tier">{tier.data.name.replace(' licence', '')}</span>
+                  <span class="compare__price">{formatPrice(tier.data.price, tier.data.currency)}</span>
+                </th>
+              ))
+            }
+          </tr>
+        </thead>
+        <tbody>
+          {
+            pricing.compare.rows.map((row) => (
+              <tr>
+                <th scope="row">{row.label}</th>
+                {row.values.map((value) => (
+                  <td>
+                    {typeof value === 'boolean' ? (
+                      <>
+                        <span class={value ? 'compare__yes' : 'compare__no'} aria-hidden="true">
+                          {value ? '[x]' : '—'}
+                        </span>
+                        <span class="visually-hidden">{describe(value)}</span>
+                      </>
+                    ) : (
+                      value
+                    )}
+                  </td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="licence-faq-title">
+    <div class="wrap split">
+      <div class="split__text split__sticky">
+        <h2 id="licence-faq-title" class="section__title">{pricing.faq.heading}</h2>
+        <p class="lede">
+          {pricing.faq.intro}{' '}
+          <a class="more" href={pricing.faq.more.href}>{pricing.faq.more.label} <span aria-hidden="true">→</span></a>
+        </p>
+      </div>
+      <Faq items={faq} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .compare__title {
+    margin-bottom: var(--space-lg);
+  }
+
+  .compare {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .compare th,
+  .compare td {
+    padding: var(--space-xs) var(--space-3xs);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+    text-align: left;
+    vertical-align: baseline;
+  }
+
+  .compare thead th {
+    border-bottom: var(--rule-thick) solid var(--color-ink);
+    vertical-align: bottom;
+  }
+
+  .compare tbody th {
+    font-weight: var(--weight-body);
+    color: var(--color-ink-2);
+  }
+
+  /* On phones the columns size to their content; from 40rem they're equal. */
+  @media (min-width: 40rem) {
+    .compare th,
+    .compare td {
+      padding-inline: var(--space-sm);
+    }
+    .compare thead th:not(:first-child),
+    .compare td {
+      width: 20%;
+    }
+  }
+
+  .compare__tier {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: var(--weight-display);
+    font-size: var(--text-sm);
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-ink);
+  }
+
+  @media (min-width: 40rem) {
+    .compare__tier {
+      font-size: var(--text-base);
+    }
+  }
+
+  .compare__price {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-body);
+    color: var(--color-muted);
+  }
+
+  .compare__yes {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--color-block);
+  }
+
+  .compare__no {
+    color: var(--color-muted);
+  }
+</style>

@@ -1,0 +1,112 @@
+---
+/**
+ * Head SEO for every page: title, description, canonical, robots, Open Graph,
+ * Twitter card and one JSON-LD @graph.
+ *
+ * Title:        "{title} | {site title}", brand dropped past 60 characters.
+ * Description:  `description` → excerpt of `body` (Markdown) → site description.
+ */
+import type { CollectionEntry } from 'astro:content';
+import { site } from '../site.config';
+import { absolute, excerpt, pageTitle } from '../lib/seo';
+import {
+  breadcrumbNode,
+  faqEntities,
+  ids,
+  publisherNodes,
+  websiteNode,
+  type Crumb,
+  type JsonLdNode,
+} from '../lib/schema';
+
+export interface SeoProps {
+  /** Page title without the brand. Omit on the home page to use the site title. */
+  title?: string;
+  description?: string;
+  /** Raw Markdown body, used for the description fallback. */
+  body?: string;
+  /** Open Graph image. `src` is a path on this site or an absolute URL. */
+  image?: { src: string; alt: string; width?: number; height?: number };
+  noindex?: boolean;
+  /** Breadcrumb trail after Home, e.g. [{ name: 'Pricing', path: '/pricing/' }]. */
+  crumbs?: Crumb[];
+  /** FAQ entries visible on this page. Adds FAQPage to the page's type. */
+  faq?: CollectionEntry<'faq'>[];
+  /** The @id of the thing this page is about, e.g. the SoftwareApplication. */
+  about?: string;
+  /** Extra JSON-LD nodes for this page. */
+  schema?: JsonLdNode[];
+}
+
+type Props = SeoProps;
+
+const { title, description, body, image, noindex = false, crumbs = [], faq = [], about, schema = [] } = Astro.props;
+
+const fullTitle = pageTitle(title);
+const metaDescription = description ?? excerpt(body) ?? site.description;
+// Astro calls the 404 page /404/, an address that doesn't exist. It's built as /404.html.
+const canonical = new URL(Astro.url.pathname.replace(/^\/404\/?$/, '/404.html'), site.url + '/').href;
+/** The 404 page is served at whatever URL was missing, so it gets no canonical. */
+const isErrorPage = /^\/(404|500)(\.html|\/)?$/.test(Astro.url.pathname);
+const isDefaultImage = !image;
+const ogImage = image ?? site.ogImage;
+const ogImageUrl = new URL(ogImage.src, site.url + '/').href;
+const ogLocale = site.locale.replace('-', '_');
+
+const pageNode: JsonLdNode = {
+  '@type': faq.length ? ['WebPage', 'FAQPage'] : 'WebPage',
+  '@id': `${canonical}#webpage`,
+  url: canonical,
+  name: fullTitle,
+  description: metaDescription,
+  isPartOf: { '@id': ids.website },
+  inLanguage: site.locale,
+  primaryImageOfPage: { '@type': 'ImageObject', url: ogImageUrl },
+  ...(about ? { about: { '@id': about } } : {}),
+  ...(crumbs.length ? { breadcrumb: { '@id': `${canonical}#breadcrumb` } } : {}),
+  ...(faq.length ? { mainEntity: faqEntities(faq) } : {}),
+};
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    websiteNode(),
+    ...publisherNodes(),
+    pageNode,
+    ...(crumbs.length ? [breadcrumbNode(canonical, [{ name: 'Home', path: '/' }, ...crumbs])] : []),
+    ...schema,
+  ],
+};
+
+// Keep "</script>" (or any "<") inside strings from closing the tag early.
+const jsonLd = JSON.stringify(graph).replace(/</g, '\\u003c');
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={metaDescription} />
+{!isErrorPage && <link rel="canonical" href={canonical} />}
+{noindex && <meta name="robots" content="noindex" />}
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.title} />
+<meta property="og:locale" content={ogLocale} />
+<meta property="og:url" content={canonical} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={metaDescription} />
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:alt" content={ogImage.alt} />
+{isDefaultImage && <meta property="og:image:width" content="1200" />}
+{isDefaultImage && <meta property="og:image:height" content="630" />}
+{image?.width && <meta property="og:image:width" content={String(image.width)} />}
+{image?.height && <meta property="og:image:height" content={String(image.height)} />}
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={metaDescription} />
+<meta name="twitter:image" content={ogImageUrl} />
+<meta name="twitter:image:alt" content={ogImage.alt} />
+
+<link rel="alternate" type="application/rss+xml" title={`${site.title} changelog`} href={absolute('/changelog/rss.xml')} />
+<link rel="sitemap" href="/sitemap-index.xml" />
+
+<script type="application/ld+json" is:inline set:html={jsonLd} />

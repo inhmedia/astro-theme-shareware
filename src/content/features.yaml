@@ -1,0 +1,28 @@
+# The floppy-disk panels on the home page, in order.
+# Four disks fit the layout best. Each one: a short title and two or three sentences.
+
+- id: listeners
+  title: See every listener
+  text: >-
+    Every TCP and UDP port in use on this machine, with the process behind it,
+    its PID, its user and how long it has been up. The list changes as things
+    start and stop.
+
+- id: free
+  title: Free a port
+  text: >-
+    Stop whatever is holding :3000 in one click. Hawser shows you the full
+    command line, asks the process to quit politely, and only offers to force
+    it if it won't let go.
+
+- id: names
+  title: Name your ports
+  text: >-
+    Call :5432 invoices-db and :8080 api. Names live in a plain hawser.toml next
+    to your project, so everyone on the team sees the same map.
+
+- id: clashes
+  title: Catch clashes early
+  text: >-
+    Start dev servers with hawser run and it checks the port first. If something
+    already has it, you see who, instead of a wall of EADDRINUSE.

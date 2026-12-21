@@ -1,0 +1,117 @@
+---
+/**
+ * "How it works", set like the README.TXT you'd read before installing.
+ * A DOS-blue panel with a typographic frame (file name, rules). No window chrome.
+ */
+interface Step {
+  title: string;
+  text: string;
+  commands?: string[];
+}
+
+interface Props {
+  file: string;
+  meta: string;
+  steps: Step[];
+}
+
+const { file, meta, steps } = Astro.props;
+---
+
+<div class="readme">
+  <p class="readme__file">
+    <span>{file}</span>
+    <span>{meta}</span>
+  </p>
+  <ol class="readme__steps">
+    {
+      steps.map((step, i) => (
+        <li class="readme__step">
+          <h3 class="readme__title">
+            <span class="readme__n" aria-hidden="true">
+              {i + 1}.
+            </span>
+            {step.title}
+          </h3>
+          <p class="readme__text">{step.text}</p>
+          {step.commands && (
+            <pre class="readme__code"><code>{step.commands.map((cmd) => `$ ${cmd}`).join('\n')}</code></pre>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<style>
+  .readme {
+    --color-focus: var(--color-focus-on-block);
+    padding: var(--space-md) clamp(var(--space-sm), 4vw, var(--space-xl)) var(--space-lg);
+    border-radius: var(--radius-md);
+    background: var(--color-block);
+    color: var(--color-block-ink);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: 1.7;
+  }
+
+  .readme__file {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-3xs) var(--space-md);
+    padding-bottom: var(--space-xs);
+    border-bottom: var(--rule-thick) double var(--color-block-muted);
+    border-bottom-width: 3px;
+    color: var(--color-block-muted);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .readme__steps {
+    display: grid;
+    gap: var(--space-lg);
+    margin: 0;
+    padding: var(--space-lg) 0 0;
+    list-style: none;
+  }
+
+  .readme__step {
+    display: grid;
+    gap: var(--space-2xs);
+  }
+
+  .readme__title {
+    display: flex;
+    gap: 1ch;
+    color: var(--color-block-ink);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .readme__n {
+    color: var(--color-block-muted);
+  }
+
+  .readme__text {
+    max-width: 58ch;
+    padding-left: 3ch;
+    color: var(--color-block-ink);
+  }
+
+  .readme__code {
+    margin: var(--space-3xs) 0 0 3ch;
+    padding: var(--space-xs) var(--space-sm);
+    overflow-x: auto;
+    border-radius: var(--radius-sm);
+    background: var(--color-block-2);
+    color: var(--color-block-ink);
+    font-size: var(--text-sm);
+    line-height: 1.7;
+  }
+</style>

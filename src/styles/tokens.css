@@ -1,0 +1,140 @@
+/* Hallmark · macrostructure: Split Studio · tone: modern-minimal with retro-PC cues · anchor hue: 266 (DOS blue) · theme: custom (Bricolage Grotesque + Figtree) */
+/* Hallmark · genre: modern-minimal · nav: N12 banner + nav (static) · footer: Ft1 mast-headed · enrichment: generated app screenshots + CSS floppy panels · outlier: JetBrains Mono (machine text: versions, labels, specs, README) */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 */
+
+/*
+  Shareware design tokens.
+  Every colour, font, size, space, radius, duration and easing used by the theme
+  lives here. Components reference these by name; change a value here and it
+  changes everywhere. All colours are OKLCH.
+*/
+
+:root {
+  color-scheme: light;
+
+  /* ── Colour ─────────────────────────────────────────────────────────── */
+
+  /* Paper: a warm off-white, like a fresh disk label. */
+  --color-paper: oklch(97.6% 0.008 95);
+  --color-paper-2: oklch(94.6% 0.011 95);
+  --color-paper-3: oklch(91.5% 0.013 95);
+  --color-label: oklch(99% 0.006 95);
+
+  /* Ink: blue-black, with neutrals tinted toward the anchor hue. */
+  --color-ink: oklch(21% 0.035 266);
+  --color-ink-2: oklch(33% 0.03 266);
+  --color-muted: oklch(46% 0.025 266);
+  --color-rule: oklch(84% 0.014 266);
+  --color-rule-2: oklch(60% 0.02 266);
+
+  /* DOS blue: the block colour (banner, disks, README panel). */
+  --color-block: oklch(38% 0.19 266);
+  --color-block-2: oklch(31% 0.16 266);
+  --color-block-3: oklch(45% 0.17 266);
+  --color-block-ink: oklch(97.6% 0.008 95);
+  --color-block-muted: oklch(86% 0.045 266);
+
+  /* Links and focus on paper. */
+  --color-link: oklch(43% 0.2 266);
+  --color-link-hover: oklch(31% 0.16 266);
+  --color-focus: oklch(43% 0.2 266);
+  --color-focus-on-block: oklch(91% 0.16 100);
+
+  /* Highlight yellow: saved for the primary CTA and text selection. */
+  --color-highlight: oklch(90% 0.16 100);
+  --color-highlight-2: oklch(85.5% 0.165 96);
+  --color-highlight-ink: oklch(21% 0.035 266);
+
+  /* The disk itself: metal shutter, ruled label lines. */
+  --color-metal: oklch(86% 0.01 266);
+  --color-metal-2: oklch(72% 0.014 266);
+  --color-metal-slot: oklch(30% 0.03 266);
+  --color-label-rule: oklch(85% 0.05 250);
+
+  /* Form feedback. */
+  --color-error: oklch(50% 0.19 28);
+
+  /* ── Type ───────────────────────────────────────────────────────────── */
+
+  /* The --font-* families below come from Astro's fonts API (astro.config.mjs). */
+  --font-display: var(--font-bricolage), ui-sans-serif, sans-serif;
+  --font-body: var(--font-figtree), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --weight-body: 400;
+  --weight-strong: 600;
+  --weight-display: 800;
+
+  /* Major-third scale from a 17px body. */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-md: 1.3125rem;
+  --text-lg: clamp(1.5rem, 1vw + 1.2rem, 1.875rem);
+  --text-xl: clamp(1.875rem, 1.6vw + 1.35rem, 2.75rem);
+  --text-display: clamp(2.5rem, 3.4vw + 1.2rem, 4.5rem);
+
+  --leading-tight: 1.05;
+  --leading-snug: 1.25;
+  --leading-body: 1.6;
+
+  --tracking-display: -0.035em;
+  --tracking-heading: -0.02em;
+  --tracking-label: 0.08em;
+
+  --measure: 62ch;
+
+  /* ── Space (4pt scale) ──────────────────────────────────────────────── */
+
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+  --space-4xl: 8rem;
+
+  --page-max: 78rem;
+  --page-gutter: clamp(1rem, 4vw, 3rem);
+  --split-gap: clamp(2rem, 5vw, 5rem);
+  /* Vertical padding for page sections: tighter on phones, roomier on desktops. */
+  --section-space: clamp(2.25rem, 1rem + 4vw, 5rem);
+  --section-space-tight: clamp(1.75rem, 1rem + 2.5vw, 3.5rem);
+
+  /* Disk labels: every line of label text sits on a ruled line. */
+  --label-line: 1.5rem;
+
+  /* ── Shape ──────────────────────────────────────────────────────────── */
+
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --rule-hair: 1px;
+  --rule-thick: 2px;
+  --control-height: 2.75rem;
+
+  /* ── Elevation ──────────────────────────────────────────────────────── */
+
+  --shadow-key: 0 2px 0 var(--color-ink);
+  --shadow-key-hover: 0 3px 0 var(--color-ink);
+  --shadow-key-active: 0 0 0 var(--color-ink);
+  --shadow-disk: 0 1px 0 var(--color-block-2), 0 10px 24px -14px var(--color-ink);
+
+  /* ── Motion ─────────────────────────────────────────────────────────── */
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 200ms;
+  --dur-long: 400ms;
+
+  /* ── Layers ─────────────────────────────────────────────────────────── */
+
+  --z-base: 0;
+  --z-raised: 10;
+  --z-menu: 30;
+  --z-skip: 60;
+}

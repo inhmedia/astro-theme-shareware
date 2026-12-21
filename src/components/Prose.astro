@@ -1,0 +1,24 @@
+---
+/**
+ * Rendered Markdown, with two fixes the Markdown can't make for itself:
+ *
+ * - Each table goes in a focusable, labelled region that scrolls sideways, so
+ *   a wide one doesn't run off a phone. The table itself keeps its layout,
+ *   which is what screen readers go by.
+ * - With `prefix`, footnote ids start with it, so several documents can share
+ *   a page (the changelog) and each note still links inside its own text.
+ */
+interface Props {
+  prefix?: string;
+}
+
+const { prefix } = Astro.props;
+
+let html = (await Astro.slots.render('default')).replace(
+  /<table\b(?:(?!<table\b)[\s\S])*?<\/table>/g,
+  (table) => `<div class="table-scroll" tabindex="0" role="region" aria-label="Table">${table}</div>`,
+);
+if (prefix) html = html.replace(/(\s(?:id|href|aria-describedby)="#?)(user-content-fn|footnote-label)/g, `$1${prefix}-$2`);
+---
+
+<div class="prose" set:html={html} />

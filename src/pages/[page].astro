@@ -1,0 +1,91 @@
+---
+/**
+ * Simple Markdown pages from src/content/pages/: privacy, terms, and anything
+ * else you add there. The file name becomes the URL: about.md → /about/.
+ */
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Prose from '../components/Prose.astro';
+import { formatDate, isoDate } from '../lib/format';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  return pages.map((page) => ({ params: { page: page.id }, props: { entry: page } }));
+}
+
+interface Props {
+  entry: CollectionEntry<'pages'>;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, description, heading, updated, notice, noindex } = entry.data;
+---
+
+<Base
+  title={title}
+  description={description}
+  body={entry.body}
+  noindex={noindex}
+  crumbs={[{ name: title, path: `/${entry.id}/` }]}
+>
+  <article class="section page-head" aria-labelledby="page-title">
+    <div class="wrap split">
+      <header class="split__text split__sticky">
+        <h1 id="page-title" class="page-title page-title--doc">{heading ?? title}</h1>
+        {
+          updated && (
+            <p class="updated">
+              Last updated <time datetime={isoDate(updated)}>{formatDate(updated)}</time>
+            </p>
+          )
+        }
+      </header>
+      <div class="doc">
+        {notice && <p class="notice">{notice}</p>}
+        <Prose>
+          <Content />
+        </Prose>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .page-title--doc {
+    font-size: var(--text-xl);
+  }
+
+  .updated {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+  }
+
+  .doc {
+    display: grid;
+    gap: var(--space-lg);
+    min-width: 0;
+  }
+
+  .notice {
+    padding: var(--space-sm) var(--space-md);
+    border: var(--rule-hair) dashed var(--color-rule-2);
+    border-radius: var(--radius-sm);
+    background: var(--color-label);
+    font-size: var(--text-sm);
+    color: var(--color-ink-2);
+    max-width: var(--measure);
+  }
+
+  .notice::before {
+    content: 'Note';
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+</style>

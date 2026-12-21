@@ -1,0 +1,54 @@
+---
+/** A spec sheet: mono labels on the left, values on the right, ruled rows. */
+interface Props {
+  items: { label: string; value: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<dl class="specs">
+  {
+    items.map((item) => (
+      <div class="specs__row">
+        <dt class="specs__term">{item.label}</dt>
+        <dd class="specs__value">{item.value}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  .specs {
+    border-top: var(--rule-hair) solid var(--color-ink);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .specs__row {
+    display: grid;
+    gap: var(--space-3xs) var(--space-md);
+    padding-block: var(--space-xs);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+  }
+
+  @media (min-width: 30rem) {
+    .specs__row {
+      grid-template-columns: 10rem minmax(0, 1fr);
+    }
+  }
+
+  .specs__term {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    line-height: 1.9;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .specs__value {
+    color: var(--color-ink);
+  }
+</style>

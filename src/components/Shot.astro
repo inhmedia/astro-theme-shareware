@@ -1,0 +1,83 @@
+---
+/**
+ * A product screenshot in a plain figure with a hairline border. No fake
+ * window chrome: the screenshot is the app's own interface.
+ * Optional numbered markers sit at x%/y% and pair with a numbered list nearby.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  caption?: string;
+  /** The `sizes` attribute: how wide the image shows at each breakpoint. */
+  sizes: string;
+  widths?: number[];
+  /** Set on the largest image above the fold (the LCP image). */
+  priority?: boolean;
+  markers?: { x: number; y: number }[];
+}
+
+const { src, alt, caption, sizes, widths = [480, 720, 960, 1280, 1600], priority = false, markers = [] } = Astro.props;
+const usable = widths.filter((w) => w <= src.width);
+---
+
+<figure class="shot">
+  <div class="shot__frame">
+    <Image src={src} alt={alt} widths={usable} sizes={sizes} priority={priority} quality={82} />
+    {
+      markers.map((marker, i) => (
+        <span class="shot__marker" style={`--x: ${marker.x}%; --y: ${marker.y}%`} aria-hidden="true">
+          {i + 1}
+        </span>
+      ))
+    }
+  </div>
+  {caption && <figcaption class="shot__caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .shot {
+    display: grid;
+    gap: var(--space-xs);
+    min-width: 0;
+  }
+
+  .shot__frame {
+    position: relative;
+    overflow: hidden;
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: var(--radius-md);
+    background: var(--color-label);
+  }
+
+  .shot__frame :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .shot__marker {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    display: grid;
+    place-items: center;
+    width: 1.625rem;
+    height: 1.625rem;
+    border: var(--rule-thick) solid var(--color-label);
+    border-radius: 50%;
+    background: var(--color-ink);
+    color: var(--color-label);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    line-height: 1;
+    transform: translate(-50%, -50%);
+  }
+
+  .shot__caption {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+</style>

@@ -1,0 +1,180 @@
+---
+/** Mast-headed footer: name and tagline, one row of links, the small print. */
+import { site } from '../site.config';
+import { getLatestRelease } from '../lib/releases';
+import DiskMark from './DiskMark.astro';
+
+const latest = await getLatestRelease();
+const year = new Date().getFullYear();
+const holder = site.organization?.name ?? site.author.name;
+---
+
+<footer class="colophon">
+  <div class="colophon__inner wrap">
+    <div class="colophon__mast">
+      <p class="colophon__name">
+        <DiskMark size={28} />
+        <span>{site.title}</span>
+        <span class="colophon__version">{latest.data.version}</span>
+      </p>
+      <p class="colophon__tagline">{site.product.tagline}</p>
+    </div>
+
+    <nav aria-label="Footer">
+      <ul class="colophon__links">
+        {
+          site.footerNav.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+        {
+          site.social.map((link) => (
+            <li>
+              <a href={link.href} rel="me">
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="colophon__meta">
+      <p>© {year} {holder}.{site.footerNote && ` ${site.footerNote}`}</p>
+      {
+        site.credit && (
+          <p>
+            <a class="colophon__credit" href="https://pixelraider.com/themes/shareware/">
+              Theme: Shareware by PixelRaider
+            </a>
+          </p>
+        )
+      }
+    </div>
+  </div>
+</footer>
+
+<style>
+  .colophon {
+    border-top: var(--rule-thick) solid var(--color-ink);
+    background: var(--color-paper-2);
+  }
+
+  .colophon__inner {
+    display: grid;
+    gap: var(--space-lg);
+    padding-block: var(--space-xl) var(--space-lg);
+  }
+
+  @media (min-width: 60rem) {
+    .colophon__inner {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: end;
+      column-gap: var(--split-gap);
+    }
+
+    .colophon__meta {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .colophon__mast {
+    display: grid;
+    gap: var(--space-2xs);
+  }
+
+  .colophon__name {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    font-family: var(--font-display);
+    font-weight: var(--weight-display);
+    font-size: var(--text-lg);
+    letter-spacing: var(--tracking-heading);
+    line-height: 1;
+  }
+
+  .colophon__version {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--color-muted);
+  }
+
+  .colophon__tagline {
+    color: var(--color-ink-2);
+    max-width: 40ch;
+  }
+
+  .colophon__links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-md);
+    row-gap: var(--space-2xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 60rem) {
+    .colophon__links {
+      justify-content: flex-end;
+    }
+  }
+
+  .colophon__links a {
+    display: inline-block;
+    padding-block: var(--space-3xs);
+    color: var(--color-ink);
+    font-weight: var(--weight-strong);
+    font-size: var(--text-sm);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  @media (hover: hover) {
+    .colophon__links a:hover {
+      color: var(--color-link);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  .colophon__links a:active {
+    color: var(--color-link-hover);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+
+  .colophon__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-lg);
+    padding-top: var(--space-md);
+    border-top: var(--rule-hair) solid var(--color-rule);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.6;
+    color: var(--color-muted);
+  }
+
+  .colophon__credit {
+    color: var(--color-muted);
+    white-space: nowrap;
+  }
+
+  @media (hover: hover) {
+    .colophon__credit:hover {
+      color: var(--color-ink);
+    }
+  }
+
+  .colophon__credit:active {
+    color: var(--color-ink);
+    text-decoration-thickness: 2px;
+  }
+</style>

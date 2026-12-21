@@ -1,0 +1,25 @@
+# The "System requirements" spec list in the download section, in order.
+
+- id: os
+  label: Operating system
+  value: macOS 12 or later · Windows 10 or 11 · Linux with glibc 2.31 or later
+
+- id: cpu
+  label: Processor
+  value: Apple silicon or Intel · x64 or Arm64 on Windows · x64 on Linux
+
+- id: memory
+  label: Memory
+  value: 128 MB free
+
+- id: disk
+  label: Disk space
+  value: 40 MB
+
+- id: permissions
+  label: Permissions
+  value: None for your own processes · admin to see other users’ services
+
+- id: network
+  label: Network
+  value: Not needed, except for optional update checks

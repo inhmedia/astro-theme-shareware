@@ -1,0 +1,48 @@
+# Pricing tiers, in order. Shown on the home page, the pricing page and in the
+# SoftwareApplication structured data as offers. Prices are numbers,
+# such as 24 or 9.99.
+
+- id: free
+  name: Free
+  price: 0
+  currency: USD
+  per: no time limit
+  audience: For personal and non-commercial use, on as many of your own machines as you like.
+  includes:
+    - Every feature in the app and the command line
+    - Nothing expires and nothing is locked
+    - A small “Unregistered” note in the status bar
+    - Help from other users in the issue tracker
+  cta:
+    label: Download free
+    href: /#download
+
+- id: registered
+  name: Registered
+  price: 24
+  currency: USD
+  per: once
+  audience: For one person using Hawser at work, on up to three machines.
+  includes:
+    - Commercial use
+    - Every 2.x update
+    - No note in the status bar
+    - Email support from the developer
+  cta:
+    label: Buy a licence
+    href: /contact/
+
+- id: site
+  name: Site licence
+  price: 240
+  currency: USD
+  per: once, per site
+  audience: For everyone at one company or office, up to 50 people.
+  includes:
+    - Everything in Registered, for the whole site
+    - One licence file for your device management
+    - Shared hawser.toml defaults for every machine
+    - Pay by invoice
+  cta:
+    label: Get a site licence
+    href: /contact/
