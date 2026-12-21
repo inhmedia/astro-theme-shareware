@@ -1,6 +1,7 @@
 ---
 /** Mast-headed footer: name and tagline, one row of links, the small print. */
 import { site } from '../site.config';
+import { withBase } from '../lib/paths';
 import { getLatestRelease } from '../lib/releases';
 import DiskMark from './DiskMark.astro';
 
@@ -25,7 +26,7 @@ const holder = site.organization?.name ?? site.author.name;
         {
           site.footerNav.map((link) => (
             <li>
-              <a href={link.href}>{link.label}</a>
+              <a href={withBase(link.href)}>{link.label}</a>
             </li>
           ))
         }

@@ -9,16 +9,16 @@
  */
 import type { CollectionEntry } from 'astro:content';
 import { site } from '../site.config';
-import { absolute } from './seo';
+import { absoluteUrl, assetUrl } from './paths';
 import { isoDate } from './format';
 
 export type JsonLdNode = Record<string, unknown>;
 
 export const ids = {
-  website: absolute('/#website'),
-  organization: absolute('/#organization'),
-  person: absolute('/#person'),
-  software: absolute('/#software'),
+  website: absoluteUrl('/#website'),
+  organization: absoluteUrl('/#organization'),
+  person: absoluteUrl('/#person'),
+  software: absoluteUrl('/#software'),
   publisher: () => (site.organization ? ids.organization : ids.person),
 };
 
@@ -26,7 +26,7 @@ export function websiteNode(): JsonLdNode {
   return {
     '@type': 'WebSite',
     '@id': ids.website,
-    url: absolute('/'),
+    url: absoluteUrl('/'),
     name: site.title,
     description: site.description,
     inLanguage: site.locale,
@@ -49,7 +49,7 @@ export function publisherNodes(): JsonLdNode[] {
     '@id': ids.organization,
     name: site.organization.name,
     url: site.organization.url,
-    ...(site.organization.logo ? { logo: { '@type': 'ImageObject', url: absolute(site.organization.logo) } } : {}),
+    ...(site.organization.logo ? { logo: { '@type': 'ImageObject', url: absoluteUrl(site.organization.logo) } } : {}),
     founder: { '@id': ids.person },
     ...(sameAs.length ? { sameAs } : {}),
   };
@@ -69,7 +69,7 @@ export function breadcrumbNode(pageUrl: string, crumbs: Crumb[]): JsonLdNode {
       '@type': 'ListItem',
       position: i + 1,
       name: crumb.name,
-      item: absolute(crumb.path),
+      item: absoluteUrl(crumb.path),
     })),
   };
 }
@@ -96,15 +96,15 @@ export function softwareNode({ release, tiers, screenshot }: SoftwareInput): Jso
     '@id': ids.software,
     name: site.product.name,
     description: site.description,
-    url: absolute('/'),
+    url: absoluteUrl('/'),
     applicationCategory: site.product.category,
     operatingSystem: site.product.platforms.join(', '),
     softwareVersion: release.data.version,
     dateModified: isoDate(release.data.date),
-    releaseNotes: absolute('/changelog/'),
-    downloadUrl: new URL(site.product.downloadUrl, site.url + '/').href,
+    releaseNotes: absoluteUrl('/changelog/'),
+    downloadUrl: absoluteUrl(site.product.downloadUrl),
     fileSize: site.product.downloadSize,
-    ...(screenshot ? { screenshot: absolute(screenshot) } : {}),
+    ...(screenshot ? { screenshot: assetUrl(screenshot) } : {}),
     author: { '@id': ids.person },
     publisher: { '@id': ids.publisher() },
     offers: tiers.map((tier) => ({
@@ -113,7 +113,7 @@ export function softwareNode({ release, tiers, screenshot }: SoftwareInput): Jso
       price: tier.data.price.toFixed(2),
       priceCurrency: tier.data.currency,
       description: tier.data.audience,
-      url: absolute(`/pricing/#${tier.id}`),
+      url: absoluteUrl(`/pricing/#${tier.id}`),
       availability: 'https://schema.org/InStock',
     })),
   };

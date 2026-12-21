@@ -8,7 +8,8 @@
  */
 import type { CollectionEntry } from 'astro:content';
 import { site } from '../site.config';
-import { absolute, excerpt, pageTitle } from '../lib/seo';
+import { absoluteUrl, assetUrl, stripBase, withBase } from '../lib/paths';
+import { excerpt, pageTitle } from '../lib/seo';
 import {
   breadcrumbNode,
   faqEntities,
@@ -45,12 +46,12 @@ const { title, description, body, image, noindex = false, crumbs = [], faq = [],
 const fullTitle = pageTitle(title);
 const metaDescription = description ?? excerpt(body) ?? site.description;
 // Astro calls the 404 page /404/, an address that doesn't exist. It's built as /404.html.
-const canonical = new URL(Astro.url.pathname.replace(/^\/404\/?$/, '/404.html'), site.url + '/').href;
+const canonical = assetUrl(Astro.url.pathname.replace(/\/404\/?$/, '/404.html'));
 /** The 404 page is served at whatever URL was missing, so it gets no canonical. */
-const isErrorPage = /^\/(404|500)(\.html|\/)?$/.test(Astro.url.pathname);
+const isErrorPage = /^\/(404|500)(\.html|\/)?$/.test(stripBase(Astro.url.pathname));
 const isDefaultImage = !image;
 const ogImage = image ?? site.ogImage;
-const ogImageUrl = new URL(ogImage.src, site.url + '/').href;
+const ogImageUrl = absoluteUrl(ogImage.src);
 const ogLocale = site.locale.replace('-', '_');
 
 const pageNode: JsonLdNode = {
@@ -106,7 +107,7 @@ const jsonLd = JSON.stringify(graph).replace(/</g, '\\u003c');
 <meta name="twitter:image" content={ogImageUrl} />
 <meta name="twitter:image:alt" content={ogImage.alt} />
 
-<link rel="alternate" type="application/rss+xml" title={`${site.title} changelog`} href={absolute('/changelog/rss.xml')} />
-<link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="alternate" type="application/rss+xml" title={`${site.title} changelog`} href={absoluteUrl('/changelog/rss.xml')} />
+<link rel="sitemap" href={withBase('/sitemap-index.xml')} />
 
 <script type="application/ld+json" is:inline set:html={jsonLd} />

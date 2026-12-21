@@ -37,8 +37,3 @@ export function excerpt(markdown: string | undefined, max = 155): string | undef
   const cut = text.slice(0, max - 1);
   return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:.]$/, '')}…`;
 }
-
-/** An absolute URL on this site. */
-export function absolute(path: string): string {
-  return new URL(path, site.url + '/').href;
-}

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Disk from '../components/Disk.astro';
+import { withBase } from '../lib/paths';
 import { site } from '../site.config';
 ---
 
@@ -12,8 +13,8 @@ import { site } from '../site.config';
         <p class="lede">The page you asked for isn’t here. It may have moved when the site was updated, or the link may have a typo in it.</p>
         <p class="abort mono">Abort, Retry, Fail? <span class="muted">None of those. Try one of these:</span></p>
         <div class="actions">
-          <a class="btn btn--primary" href="/">Go to the home page</a>
-          {site.nav.map((link) => <a class="btn btn--outline" href={link.href}>{link.label}</a>)}
+          <a class="btn btn--primary" href={withBase('/')}>Go to the home page</a>
+          {site.nav.map((link) => <a class="btn btn--outline" href={withBase(link.href)}>{link.label}</a>)}
         </div>
       </div>
       <div class="nf-disk">

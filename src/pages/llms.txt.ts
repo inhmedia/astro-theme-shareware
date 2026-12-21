@@ -6,11 +6,11 @@ import type { APIContext } from 'astro';
 import { getCollection } from 'astro:content';
 import { getList } from '../lib/collections';
 import { site } from '../site.config';
+import { absoluteUrl as url } from '../lib/paths';
 import { getReleases } from '../lib/releases';
 import { formatPrice, isoDate } from '../lib/format';
 
 export async function GET(_context: APIContext) {
-  const url = (path: string) => new URL(path, site.url + '/').href;
   const [latest, ...older] = await getReleases();
   const tiers = await getList('tiers');
   const features = await getList('features');

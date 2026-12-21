@@ -1,21 +1,27 @@
 // @ts-check
+import { satteri } from '@astrojs/markdown-satteri';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
 import { site } from './src/site.config.ts';
+import { baseLinks, pathWithoutBase, readBase } from './src/lib/base-links.mjs';
 import { noindexPaths } from './src/lib/noindex.ts';
 
-const hidden = new Set(noindexPaths().map((path) => new URL(path, site.url).href));
+const hidden = new Set(noindexPaths());
 
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
   site: site.url,
   trailingSlash: 'always',
+  markdown: {
+    processor: satteri({ hastPlugins: [baseLinks] }),
+  },
   integrations: [
+    readBase,
     mdx(),
     sitemap({
       // Pages with `noindex: true` in their frontmatter stay out of the sitemap.
-      filter: (page) => !hidden.has(page),
+      filter: (page) => !hidden.has(pathWithoutBase(page)),
     }),
   ],
   image: {

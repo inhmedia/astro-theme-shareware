@@ -5,6 +5,7 @@
  */
 import type { CollectionEntry } from 'astro:content';
 import { formatPrice } from '../lib/format';
+import { withBase } from '../lib/paths';
 
 interface Props {
   tiers: CollectionEntry<'tiers'>[];
@@ -36,7 +37,7 @@ const Heading = level;
             <li>{item}</li>
           ))}
         </ul>
-        <a class="btn btn--outline price__cta" href={tier.data.cta.href}>
+        <a class="btn btn--outline price__cta" href={withBase(tier.data.cta.href)}>
           {tier.data.cta.label}
         </a>
       </li>

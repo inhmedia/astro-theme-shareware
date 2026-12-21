@@ -11,6 +11,7 @@ import Faq from '../components/Faq.astro';
 import SpecList from '../components/SpecList.astro';
 import { home } from '../data/home';
 import { site } from '../site.config';
+import { withBase } from '../lib/paths';
 import { getLatestRelease } from '../lib/releases';
 import { formatShortDate, isoDate, versionAnchor } from '../lib/format';
 import { ids, softwareNode } from '../lib/schema';
@@ -39,11 +40,11 @@ const showQuotes = testimonials.quotes.length > 0 || testimonials.showPlaceholde
         <h1 id="hero-title" class="hero__title">{hero.heading}</h1>
         <p class="lede">{hero.lede}</p>
         <div class="actions">
-          <a class="btn btn--primary" href="/#download">{site.product.downloadLabel}</a>
-          <a class="btn btn--outline" href={hero.secondary.href}>{hero.secondary.label}</a>
+          <a class="btn btn--primary" href={withBase('/#download')}>{site.product.downloadLabel}</a>
+          <a class="btn btn--outline" href={withBase(hero.secondary.href)}>{hero.secondary.label}</a>
         </div>
         <p class="hero__meta">
-          <a href={`/changelog/#${versionAnchor(version)}`}>Version {version}</a>
+          <a href={withBase(`/changelog/#${versionAnchor(version)}`)}>Version {version}</a>
           <span><time datetime={isoDate(latest.data.date)}>{formatShortDate(latest.data.date)}</time></span>
           <span>{site.product.downloadSize}</span>
           <span>{site.product.platforms.join(', ')}</span>
@@ -130,7 +131,7 @@ const showQuotes = testimonials.quotes.length > 0 || testimonials.showPlaceholde
         <h2 id="pricing-title" class="section__title">{home.pricing.heading}</h2>
         <p class="lede">{home.pricing.intro}</p>
         <p>
-          <a class="more" href={home.pricing.more.href}>{home.pricing.more.label} <span aria-hidden="true">→</span></a>
+          <a class="more" href={withBase(home.pricing.more.href)}>{home.pricing.more.label} <span aria-hidden="true">→</span></a>
         </p>
       </div>
       <PriceList tiers={tiers} />
@@ -144,7 +145,7 @@ const showQuotes = testimonials.quotes.length > 0 || testimonials.showPlaceholde
         <h2 id="faq-title" class="section__title">{home.faq.heading}</h2>
         <p class="lede">
           {home.faq.intro}{' '}
-          <a class="more" href={home.faq.more.href}>{home.faq.more.label} <span aria-hidden="true">→</span></a>
+          <a class="more" href={withBase(home.faq.more.href)}>{home.faq.more.label} <span aria-hidden="true">→</span></a>
         </p>
       </div>
       <Faq items={faq} />
@@ -158,8 +159,8 @@ const showQuotes = testimonials.quotes.length > 0 || testimonials.showPlaceholde
         <h2 id="download-title" class="section__title">{home.download.heading.replace('{version}', version)}</h2>
         <p class="lede">{home.download.text}</p>
         <div class="actions">
-          <a class="btn btn--primary" href={site.product.downloadUrl}>{site.product.downloadLabel}</a>
-          <a class="more" href={`/changelog/#${versionAnchor(version)}`}>What’s new in {version} <span aria-hidden="true">→</span></a>
+          <a class="btn btn--primary" href={withBase(site.product.downloadUrl)}>{site.product.downloadLabel}</a>
+          <a class="more" href={withBase(`/changelog/#${versionAnchor(version)}`)}>What’s new in {version} <span aria-hidden="true">→</span></a>
         </div>
         <h3 class="download__specs-title">{home.download.requirementsHeading}</h3>
         <SpecList items={requirements} />

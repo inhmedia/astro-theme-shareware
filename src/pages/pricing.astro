@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import PriceList from '../components/PriceList.astro';
 import Faq from '../components/Faq.astro';
 import { pricing, type Cell } from '../data/pricing';
+import { withBase } from '../lib/paths';
 import { getLatestRelease } from '../lib/releases';
 import { ids, softwareNode } from '../lib/schema';
 import { formatPrice } from '../lib/format';
@@ -91,7 +92,7 @@ const describe = (value: Cell) => (value === true ? 'Included' : value === false
         <h2 id="licence-faq-title" class="section__title">{pricing.faq.heading}</h2>
         <p class="lede">
           {pricing.faq.intro}{' '}
-          <a class="more" href={pricing.faq.more.href}>{pricing.faq.more.label} <span aria-hidden="true">→</span></a>
+          <a class="more" href={withBase(pricing.faq.more.href)}>{pricing.faq.more.label} <span aria-hidden="true">→</span></a>
         </p>
       </div>
       <Faq items={faq} />

@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Prose from '../../components/Prose.astro';
+import { withBase } from '../../lib/paths';
 import { getReleases } from '../../lib/releases';
 import { formatDate, isoDate, versionAnchor } from '../../lib/format';
 import { site } from '../../site.config';
@@ -22,7 +23,7 @@ const rendered = await Promise.all(releases.map(async (release) => ({ release, .
       </div>
       <div class="split__text">
         <p class="lede">Every {site.product.name} release, newest first. Version numbers follow the usual pattern: the last number is for fixes, the middle one for new features.</p>
-        <p><a class="more" href="/changelog/rss.xml">Follow along with RSS <span aria-hidden="true">→</span></a></p>
+        <p><a class="more" href={withBase('/changelog/rss.xml')}>Follow along with RSS <span aria-hidden="true">→</span></a></p>
       </div>
     </div>
   </section>

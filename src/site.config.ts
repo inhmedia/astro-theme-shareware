@@ -70,12 +70,12 @@ export const site: SiteConfig = {
   title: 'Hawser',
   description:
     'Hawser shows every port your machine is listening on, the process holding it, and frees it when you need it back. A small desktop app for macOS, Windows and Linux.',
-  url: 'https://shareware.pixelraider.com',
+  url: 'https://hawser.example',
   locale: 'en-GB',
   author: { name: 'Ines Calloway' },
   organization: {
     name: 'Calloway Software',
-    url: 'https://shareware.pixelraider.com',
+    url: 'https://hawser.example',
   },
   nav: [
     { label: 'Pricing', href: '/pricing/' },

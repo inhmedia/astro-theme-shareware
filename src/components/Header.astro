@@ -4,11 +4,12 @@
  * No JavaScript: on small screens the links drop to a second row.
  */
 import { site } from '../site.config';
+import { stripBase, withBase } from '../lib/paths';
 import { getLatestRelease } from '../lib/releases';
 import DiskMark from './DiskMark.astro';
 
 const latest = await getLatestRelease();
-const path = Astro.url.pathname;
+const path = stripBase(Astro.url.pathname);
 const isCurrent = (href: string) => href !== '/' && path.startsWith(href);
 const announcement = site.announcement;
 ---
@@ -19,7 +20,7 @@ const announcement = site.announcement;
       <p class="banner__inner wrap">
         <span>{announcement.text}</span>
         {announcement.link && (
-          <a class="banner__link" href={announcement.link.href}>
+          <a class="banner__link" href={withBase(announcement.link.href)}>
             {announcement.link.label}
             <span aria-hidden="true">→</span>
           </a>
@@ -31,7 +32,7 @@ const announcement = site.announcement;
 
 <header class="masthead">
   <div class="masthead__inner wrap">
-    <a class="brand" href="/">
+    <a class="brand" href={withBase('/')}>
       <DiskMark size={24} />
       <span class="brand__name">{site.title}</span>
       <span class="brand__version">{latest.data.version}</span>
@@ -41,7 +42,7 @@ const announcement = site.announcement;
         {
           site.nav.map((link) => (
             <li>
-              <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+              <a href={withBase(link.href)} aria-current={isCurrent(link.href) ? 'page' : undefined}>
                 {link.label}
               </a>
             </li>
@@ -49,7 +50,7 @@ const announcement = site.announcement;
         }
       </ul>
     </nav>
-    <a class="btn btn--outline btn--small masthead__cta" href="/#download">Download</a>
+    <a class="btn btn--outline btn--small masthead__cta" href={withBase('/#download')}>Download</a>
   </div>
 </header>
 
