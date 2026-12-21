@@ -1,20 +1,20 @@
 ---
 title: Terms
-heading: Licence terms, in plain words
-description: How the free version, Registered licences and site licences work, what updates they include, refunds, and the usual warranty disclaimer.
+heading: Licence terms
+description: Terms for the free version, Registered licences and site licences, including updates, refunds and warranty.
 updated: 2026-11-18
-notice: Sample text for the demo. Have your own terms written or checked for your product and where you sell it.
+notice: Sample text for the demo. Have your own terms written or checked for your product and the places you sell it.
 ---
 
-These are the terms for using Hawser. The short version: use it free at home, pay for it at work, and tell us if something's wrong.
+Personal use is free, and use at work needs a licence.
 
 ## The free version
 
-You can use the free version of Hawser for personal and non-commercial purposes on as many of your own machines as you like, for as long as you like. You can share the installer with friends, unchanged.
+You can use the free version of Hawser for personal and non-commercial purposes on as many of your own machines as you like, for as long as you like. You can share the unchanged installer with friends.
 
 ## Registered licences
 
-A Registered licence lets one person use Hawser for any purpose, including paid work, on up to three machines at a time. It covers every 2.x release. The licence belongs to the person, not the machine, so you can move it.
+A Registered licence lets one person use Hawser for any purpose, including paid work, on up to three machines at a time. It covers every 2.x release. The licence belongs to the person, so you can move it to another machine.
 
 ## Site licences
 
@@ -26,7 +26,7 @@ If Hawser isn't right for you, ask for a refund within 30 days of buying and you
 
 ## No warranty
 
-Hawser is provided as it is. It can stop processes on your machine, and it will do so when you ask it to. We do our best to make sure it only stops what you meant to stop, but we can't be responsible for data lost when a process is stopped.
+Hawser is provided as is. It stops processes when you ask it to. We aren't responsible for data lost when a process is stopped.
 
 ## Changes
 

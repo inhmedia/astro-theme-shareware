@@ -2,27 +2,27 @@
 # Four disks fit the layout best. Each one: a short title and two or three sentences.
 
 - id: listeners
-  title: See every listener
+  title: List every port
   text: >-
-    Every TCP and UDP port in use on this machine, with the process behind it,
-    its PID, its user and how long it has been up. The list changes as things
-    start and stop.
+    The list shows every TCP and UDP port in use on this machine, with its
+    process, PID, user and uptime. It updates as processes start and stop.
 
 - id: free
   title: Free a port
   text: >-
-    Stop whatever is holding :3000 in one click. Hawser shows you the full
-    command line, asks the process to quit politely, and only offers to force
-    it if it won't let go.
+    Stop the process holding a port. Hawser shows you the full command line,
+    asks the process to quit, and offers Force quit only if it won't.
 
 - id: names
   title: Name your ports
   text: >-
-    Call :5432 invoices-db and :8080 api. Names live in a plain hawser.toml next
-    to your project, so everyone on the team sees the same map.
+    Give a port a name, such as db for :5432 or api for :8080. The names are
+    kept in a hawser.toml file in your project folder, so everyone on the team
+    sees the same ones.
 
 - id: clashes
-  title: Catch clashes early
+  title: Check for clashes
   text: >-
-    Start dev servers with hawser run and it checks the port first. If something
-    already has it, you see who, instead of a wall of EADDRINUSE.
+    Start dev servers with hawser run and it checks the port first. If another
+    process already has the port, you see which one, and Hawser moves your
+    server to another port.

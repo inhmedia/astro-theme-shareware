@@ -13,7 +13,7 @@ const rendered = await Promise.all(releases.map(async (release) => ({ release, .
 
 <Base
   title="Changelog"
-  description={`Every ${site.product.name} release, newest first: what was added, changed and fixed in each version.`}
+  description={`${site.product.name} releases, newest first: what was added, changed and fixed in each version.`}
   crumbs={[{ name: 'Changelog', path: '/changelog/' }]}
 >
   <section class="section page-head" aria-labelledby="changelog-title">
@@ -22,8 +22,8 @@ const rendered = await Promise.all(releases.map(async (release) => ({ release, .
         <h1 id="changelog-title" class="page-title">Changelog</h1>
       </div>
       <div class="split__text">
-        <p class="lede">Every {site.product.name} release, newest first. Version numbers follow the usual pattern: the last number is for fixes, the middle one for new features.</p>
-        <p><a class="more" href={withBase('/changelog/rss.xml')}>Follow along with RSS <span aria-hidden="true">→</span></a></p>
+        <p class="lede">{site.product.name} releases, newest first. Version numbers follow the usual pattern: the last number is for fixes, the middle one for new features.</p>
+        <p><a class="more" href={withBase('/changelog/rss.xml')}>Subscribe by RSS <span aria-hidden="true">→</span></a></p>
       </div>
     </div>
   </section>

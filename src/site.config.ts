@@ -69,7 +69,7 @@ export interface SiteConfig {
 export const site: SiteConfig = {
   title: 'Hawser',
   description:
-    'Hawser shows every port your machine is listening on, the process holding it, and frees it when you need it back. A small desktop app for macOS, Windows and Linux.',
+    'Hawser is a small desktop app for macOS, Windows and Linux. It lists every port your machine is listening on, names the process holding it and frees the port.',
   url: 'https://hawser.example',
   locale: 'en-GB',
   author: { name: 'Ines Calloway' },
@@ -93,16 +93,16 @@ export const site: SiteConfig = {
   social: [],
   footerNote: 'Hawser is a fictional app. This site is the demo for the Shareware theme.',
   announcement: {
-    text: 'Hawser 2.4 names your ports per project.',
+    text: 'Hawser 2.4 groups your ports by project.',
     link: { label: "What's new", href: '/changelog/#v2-4-0' },
   },
   ogImage: {
     src: '/og-default.png',
-    alt: 'A blue 3.5-inch floppy disk labelled Hawser, next to the words: know what’s on every port.',
+    alt: 'A blue 3.5-inch floppy disk labelled Hawser, next to the words: port inspector.',
   },
   product: {
     name: 'Hawser',
-    tagline: 'A port inspector for people who run too many dev servers.',
+    tagline: 'A port inspector for macOS, Windows and Linux.',
     category: 'DeveloperApplication',
     platforms: ['macOS 12+', 'Windows 10+', 'Linux'],
     downloadSize: '14 MB',

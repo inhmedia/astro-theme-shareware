@@ -27,7 +27,7 @@ export async function GET(_context: APIContext) {
     '',
     `- [Home](${url('/')}): what ${site.product.name} does, screenshots, pricing summary and FAQ`,
     `- [Pricing](${url('/pricing/')}): the editions compared, and licence questions`,
-    `- [Changelog](${url('/changelog/')}): every release, newest first`,
+    `- [Changelog](${url('/changelog/')}): releases, newest first`,
     `- [Contact](${url('/contact/')}): how to reach us`,
     ...pages.map((page) => `- [${page.data.title}](${url(`/${page.id}/`)})${page.data.description ? `: ${page.data.description}` : ''}`),
     '',

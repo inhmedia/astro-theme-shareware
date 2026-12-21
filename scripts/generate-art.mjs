@@ -207,10 +207,10 @@ function appWindow({ width, height, inspector = false, selected = '3000' }) {
           parts.push(`<rect x="${x}" y="${ry + 9}" width="92" height="19" rx="4" fill="${UI.note}" stroke="${UI.noteLine}"/>`);
           parts.push(text(x + 46, base - 1, row.clash, { size: 11.5, weight: 600, fill: UI.text, anchor: 'middle' }));
         } else {
-          parts.push(text(x, base, '—', { size: 13, fill: isSel ? C.blockMuted : UI.faint }));
+          parts.push(text(x, base, '-', { size: 13, fill: isSel ? C.blockMuted : UI.faint }));
         }
       } else if (col.key === 'project') {
-        parts.push(text(x, base, row.project || '—', { size: 12.5, fill: row.project ? sub : isSel ? C.blockMuted : UI.faint }));
+        parts.push(text(x, base, row.project || '-', { size: 12.5, fill: row.project ? sub : isSel ? C.blockMuted : UI.faint }));
       } else if (col.key === 'proto') {
         parts.push(text(x, base, row.proto, { size: 12, fill: sub }));
       } else if (col.key === 'proc') {
@@ -277,7 +277,7 @@ function appWindow({ width, height, inspector = false, selected = '3000' }) {
     section('ALSO WANTED THIS PORT');
     parts.push(`<rect x="${px}" y="${y - 14}" width="${INSPECT_W - 52}" height="64" rx="6" fill="${UI.note}" stroke="${UI.noteLine}"/>`);
     parts.push(text(px + 12, y + 6, 'npm run dev in ~/code/print-queue', { size: 12.5, weight: 600 }));
-    parts.push(text(px + 12, y + 28, 'asked at 12:56. Hawser moved it to :3001.', { size: 12.5, fill: C.ink2 }));
+    parts.push(text(px + 12, y + 28, 'asked at 12:50. Hawser moved it to :3001.', { size: 12.5, fill: C.ink2 }));
     appWindow.markers = markers;
   }
 
@@ -347,7 +347,6 @@ function floppySvg({ rotate = -5 } = {}) {
     ${typed(2, 'macOS · Windows · Linux')}
     ${typed(3, 'Disk 1 of 1')}
     ${typed(4, 'Registered to:')}
-    ${text(lx + 330, ly + 100 + 4 * line - 14, 'you, eventually', { size: 30, family: MONO, fill: C.block, weight: 400 })}
   </g>
 </svg>`;
 }
@@ -360,14 +359,13 @@ function ogSvg() {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="${C.paper}"/>
   <rect y="0" width="1200" height="14" fill="${C.block}"/>
-  ${text(80, 150, 'Hawser', { size: 44, weight: 800, family: DISPLAY, fill: C.ink })}
-  ${text(268, 150, '2.4.1', { size: 26, family: MONO, fill: C.muted })}
-  ${text(80, 262, 'Know what’s on', { size: 70, weight: 800, family: DISPLAY, fill: C.ink, spacing: -2 })}
-  ${text(80, 344, 'every port.', { size: 70, weight: 800, family: DISPLAY, fill: C.ink, spacing: -2 })}
-  ${text(80, 440, 'A small port inspector for', { size: 30, family: SANS, fill: C.ink2 })}
-  ${text(80, 482, 'macOS, Windows and Linux.', { size: 30, family: SANS, fill: C.ink2 })}
-  <rect x="80" y="530" width="232" height="50" rx="6" fill="${C.highlight}" stroke="${C.ink}" stroke-width="2"/>
-  ${text(196, 563, 'Free to try', { size: 22, weight: 700, family: SANS, fill: C.ink, anchor: 'middle' })}
+  ${text(80, 190, 'Hawser', { size: 44, weight: 800, family: DISPLAY, fill: C.ink })}
+  ${text(268, 190, '2.4.1', { size: 26, family: MONO, fill: C.muted })}
+  ${text(80, 296, 'Port inspector', { size: 70, weight: 800, family: DISPLAY, fill: C.ink, spacing: -2 })}
+  ${text(80, 370, 'A small desktop app for', { size: 30, family: SANS, fill: C.ink2 })}
+  ${text(80, 412, 'macOS, Windows and Linux.', { size: 30, family: SANS, fill: C.ink2 })}
+  <rect x="80" y="462" width="284" height="50" rx="6" fill="${C.highlight}" stroke="${C.ink}" stroke-width="2"/>
+  ${text(222, 495, 'Free for personal use', { size: 22, weight: 700, family: SANS, fill: C.ink, anchor: 'middle' })}
 </svg>`;
 }
 

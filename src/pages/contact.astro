@@ -13,12 +13,12 @@ const { action, method, email } = site.contact;
 /** An address copied out of embed code has &amp; where the real one has &. */
 const endpoint = action.trim().replaceAll('&amp;', '&');
 const connected = endpoint.length > 0;
-const topics = ['Buying or licences', 'A bug or a crash', 'A feature idea', 'Something else'];
+const topics = ['Buying and licences', 'A bug or a crash', 'A feature idea', 'Something else'];
 ---
 
 <Base
   title="Contact"
-  description={`Questions about ${site.product.name}, licences or a bug you've found: write to us here or by email.`}
+  description="Write to us about licences, bugs or feature ideas, by form or by email."
   crumbs={[{ name: 'Contact', path: '/contact/' }]}
 >
   <section class="section page-head" aria-labelledby="contact-title">
@@ -26,12 +26,12 @@ const topics = ['Buying or licences', 'A bug or a crash', 'A feature idea', 'Som
       <div class="split__text split__sticky">
         <h1 id="contact-title" class="page-title">Write to us</h1>
         <p class="lede">
-          Licence questions, bug reports, a port {site.product.name} can’t see: it all reaches the same inbox, and a person reads it.
+          Use this form for licence questions, bug reports and feature ideas.
         </p>
         <p>
           Prefer email? <a href={`mailto:${email}`}>{email}</a>
         </p>
-        <p class="muted">For a bug, the version number helps. You’ll find it in the About window.</p>
+        <p class="muted">For a bug, include the version number from the About window.</p>
       </div>
 
       <form
@@ -78,8 +78,7 @@ const topics = ['Buying or licences', 'A bug or a crash', 'A feature idea', 'Som
           {
             !connected && (
               <p class="form__status" id="form-status">
-                This form isn’t connected yet. Set <code>contact.action</code> in <code>src/site.config.ts</code> to send it
-                somewhere.
+                This form isn’t connected yet. Set <code>contact.action</code> in <code>src/site.config.ts</code> to connect it.
               </p>
             )
           }

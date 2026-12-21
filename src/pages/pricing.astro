@@ -69,7 +69,7 @@ const describe = (value: Cell) => (value === true ? 'Included' : value === false
                     {typeof value === 'boolean' ? (
                       <>
                         <span class={value ? 'compare__yes' : 'compare__no'} aria-hidden="true">
-                          {value ? '[x]' : '—'}
+                          {value ? '[x]' : '[ ]'}
                         </span>
                         <span class="visually-hidden">{describe(value)}</span>
                       </>
@@ -91,7 +91,6 @@ const describe = (value: Cell) => (value === true ? 'Included' : value === false
       <div class="split__text split__sticky">
         <h2 id="licence-faq-title" class="section__title">{pricing.faq.heading}</h2>
         <p class="lede">
-          {pricing.faq.intro}{' '}
           <a class="more" href={withBase(pricing.faq.more.href)}>{pricing.faq.more.label} <span aria-hidden="true">→</span></a>
         </p>
       </div>

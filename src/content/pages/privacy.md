@@ -1,11 +1,11 @@
 ---
 title: Privacy
-description: What Hawser collects (almost nothing), what this website collects, and how to ask about either.
+description: What Hawser and this website collect, how long we keep it, and how to ask about it.
 updated: 2026-11-18
 notice: Sample text for the demo. Replace it with a policy written for your own product before you publish.
 ---
 
-Hawser is a desktop app that runs on your machine. It reads your machine's list of open ports and running processes so it can show them to you. That information stays on your machine.
+Hawser reads your machine's list of open ports and running processes so it can show them to you.
 
 ## The app
 
@@ -15,13 +15,13 @@ Your settings and port maps are plain files: `settings.toml` in your user folder
 
 ## Update checks
 
-Update checks are off until you turn them on. When they're on, Hawser downloads a small file once a day that lists the latest version number. The request includes your version of Hawser and your operating system, because that's how the server picks the right file. We keep server logs for 14 days and don't link them to anyone.
+Update checks are off until you turn them on. When they're on, Hawser downloads a small file once a day that lists the latest version number. The request includes your version of Hawser and your operating system, because the server uses them to pick the right file. We keep server logs for 14 days and don't link them to anyone.
 
 ## This website
 
 This site doesn't use cookies or analytics. Our host keeps standard access logs (IP address, page, time and browser) for 14 days to deal with abuse, then deletes them.
 
-If you use the contact form, we receive your name, email address and message, and use them only to reply.
+If you use the contact form, we receive what you enter in it and use it only to reply.
 
 ## Buying a licence
 

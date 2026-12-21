@@ -26,28 +26,28 @@ export const home = {
   seo: {
     title: 'Port inspector for macOS, Windows and Linux',
     description:
-      'See every port your machine is listening on and the process holding it, then free the port in one click. Free for personal use.',
+      'See every port your machine is listening on and the process holding it, then stop the process. Free for personal use.',
   },
 
   hero: {
-    heading: 'Know what’s on every port.',
-    lede: 'Hawser lists every port your machine is listening on, names the process holding it, and frees it when you need it back. A small desktop app for macOS, Windows and Linux.',
+    heading: 'Hawser port inspector',
+    lede: 'Hawser is a small desktop app for macOS, Windows and Linux. It lists every port your machine is listening on, names the process holding it, and frees the port when you need it back.',
     secondary: { label: 'See pricing', href: '/pricing/' },
     shot: {
       src: screenshotPorts,
-      alt: 'Hawser’s main window. A sidebar lists machine views and three projects. The table shows twelve listening ports with name, project, process, PID, user and uptime; port 3000, named web in the harbour-web project, is selected, and port 3001 carries a “wanted 3000” tag.',
+      alt: 'Hawser’s main window. A sidebar lists All ports, Named and System, then three projects. The table shows twelve listening ports with name, project, process, PID, user and uptime; port 3000, named web in the harbour-web project, is selected, and port 3001 carries a “wanted 3000” tag.',
       caption: 'Hawser 2.4 on macOS, showing every listening port.',
     } satisfies Shot,
   },
 
   features: {
-    heading: 'What’s on the disks',
-    intro: 'Hawser does four things and stays quiet the rest of the time. It runs on your machine, needs no account and never phones home.',
+    heading: 'Features',
+    intro: 'Hawser runs on your machine and needs no account. It sends nothing over the network unless you turn on update checks.',
   },
 
   inspector: {
-    heading: 'Before you stop it, see what it is',
-    intro: 'Select a port and the inspector shows the whole story behind it, so you never stop the wrong node process.',
+    heading: 'The inspector',
+    intro: 'Select a port and check its process in the inspector before you stop it.',
     /** Each note gets a numbered marker on the screenshot at x%, y% (from the top left). */
     notes: [
       { text: 'The process, its parent and when it started.', x: 41.1, y: 31.9 },
@@ -56,30 +56,30 @@ export const home = {
     ],
     shot: {
       src: screenshotInspector,
-      alt: 'Hawser’s inspector for port 3000. It shows the process node, PID 48211, parent zsh, the command line “node server.js --port 3000 --inspect=9229” in ~/code/harbour-web, and a note that npm run dev in ~/code/print-queue asked for the port at 12:56 and was moved to 3001.',
+      alt: 'Hawser’s inspector for port 3000. It shows the process node, PID 48211, parent zsh, the command line “node server.js --port 3000 --inspect=9229” in ~/code/harbour-web, and a note that npm run dev in ~/code/print-queue asked for the port at 12:50 and was moved to 3001.',
       caption: 'The inspector, open on :3000.',
     } satisfies Shot,
   },
 
   howItWorks: {
     heading: 'How it works',
-    intro: 'The same four steps as the README that comes in the download.',
+    intro: 'The download includes these steps in README.TXT.',
     file: 'README.TXT',
     steps: [
       {
         title: 'Install',
-        text: 'Run the installer for your system. Hawser lives in the menu bar on macOS, the tray on Windows and your app launcher on Linux.',
+        text: 'Run the installer for your system. Open Hawser from the menu bar on macOS, the tray on Windows or your app launcher on Linux.',
       },
       {
-        title: 'Look',
-        text: 'Open it. Every listening port is already there, with its process, PID, user and uptime. Start typing to filter.',
+        title: 'Find a port',
+        text: 'The table lists every listening port. Start typing to filter it.',
       },
       {
         title: 'Free a port',
-        text: 'Select a row and choose Free port. Hawser asks the process to quit, waits, and only offers to force it if it won’t.',
+        text: 'Select a row and choose Free port. If the process hasn’t quit after five seconds, Hawser offers Force quit.',
       },
       {
-        title: 'Or use the terminal',
+        title: 'Use the terminal',
         text: 'The hawser command comes with the app and reads the same port names.',
         commands: ['hawser ls', 'hawser free 3000', 'hawser run -- npm run dev'],
       },
@@ -87,7 +87,7 @@ export const home = {
   },
 
   testimonials: {
-    heading: 'From people who use it',
+    heading: 'Testimonials',
     /**
      * Real quotes only, from real people who agreed to be quoted. While this is
      * empty, a clearly labelled placeholder shows instead (set showPlaceholder
@@ -98,25 +98,25 @@ export const home = {
   },
 
   pricing: {
-    heading: 'Use it free. Register if you keep it.',
-    intro: 'The free version isn’t a trial. Nothing expires and nothing is locked. Registering is for work use: it removes the note in the status bar and pays for the next release.',
+    heading: 'Pricing',
+    intro: 'You need a licence to use Hawser at work. It also removes the “Unregistered” note from the status bar.',
     more: { label: 'Compare the editions', href: '/pricing/' },
   },
 
   faq: {
     heading: 'Questions',
-    intro: 'Something else on your mind?',
+    intro: 'For any other question, use the contact form.',
     more: { label: 'Write to us', href: '/contact/' },
   },
 
   download: {
     /** "{version}" is replaced with the newest version from the changelog. */
     heading: 'Download Hawser {version}',
-    text: 'One installer per system, signed and notarised. Free for personal use, with no time limit.',
+    text: 'Signed and notarised installers for macOS, Windows and Linux. Free for personal use.',
     requirementsHeading: 'System requirements',
     art: {
       src: floppy,
-      alt: 'A blue 3.5-inch floppy disk. Its label reads: Hawser v2.4.1, port inspector, macOS, Windows, Linux, disk 1 of 1, registered to: you, eventually.',
+      alt: 'A blue 3.5-inch floppy disk. Its label reads: Hawser v2.4.1, port inspector, macOS, Windows, Linux, disk 1 of 1, registered to, followed by a blank line.',
     },
   },
 };

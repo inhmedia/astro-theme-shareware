@@ -5,13 +5,13 @@ import { withBase } from '../lib/paths';
 import { site } from '../site.config';
 ---
 
-<Base title="Page not found" description="This page isn’t on the disk. It may have moved." noindex>
+<Base title="Page not found" description="There is no page at this address. The page may have moved, or the link may have a typo in it." noindex>
   <section class="section page-head" aria-labelledby="nf-title">
     <div class="wrap split split--center">
       <div class="split__text">
-        <h1 id="nf-title" class="page-title">Not found on this disk</h1>
-        <p class="lede">The page you asked for isn’t here. It may have moved when the site was updated, or the link may have a typo in it.</p>
-        <p class="abort mono">Abort, Retry, Fail? <span class="muted">None of those. Try one of these:</span></p>
+        <h1 id="nf-title" class="page-title">Page not found</h1>
+        <p class="lede">The page may have moved when the site was updated, or the link may have a typo in it.</p>
+        <p class="abort mono">Try one of these pages:</p>
         <div class="actions">
           <a class="btn btn--primary" href={withBase('/')}>Go to the home page</a>
           {site.nav.map((link) => <a class="btn btn--outline" href={withBase(link.href)}>{link.label}</a>)}
@@ -19,11 +19,11 @@ import { site } from '../site.config';
       </div>
       <div class="nf-disk">
         <Disk
-          number={404}
-          total={404}
+          number={1}
+          total={1}
           level="h2"
-          title="Sector not found"
-          text="General failure reading this address. The rest of the disk is fine."
+          title="Error 404"
+          text="There is no page at this address."
         />
       </div>
     </div>

@@ -8,22 +8,23 @@
   answer: >-
     No. The free version has every feature and never expires. It's for personal
     and non-commercial use. If you use Hawser for work, buy a Registered
-    licence: that's what pays for the next release.
+    licence.
 
 - id: admin
   page: home
   question: Does Hawser need admin rights?
   answer: >-
     Only to see or stop processes that belong to other users, such as a
-    database running as a system service. Hawser asks when it needs to, and
-    works without it for everything you started yourself.
+    database running as a system service. Hawser asks when it needs them, and
+    works without them for processes you started yourself.
 
 - id: network
   page: home
   question: What does it send over the network?
   answer: >-
     Nothing, unless you turn on update checks. Then it downloads one small
-    version file once a day. There's no account, no analytics and no crash
+    version file once a day, and the request includes your version of Hawser
+    and your operating system. There's no account, analytics or crash
     reporting.
 
 - id: docker
@@ -38,8 +39,7 @@
   question: Is there a command-line version?
   answer: >-
     Yes, it's in the same download. hawser ls lists ports, hawser free 3000
-    frees one and hawser run wraps your dev server. It reads the same
-    hawser.toml as the app.
+    frees one and hawser run wraps your dev server.
 
 - id: commercial
   page: pricing
@@ -61,18 +61,19 @@
   question: Can I move my licence to a new machine?
   answer: >-
     Yes. Remove it from the old machine in Hawser's About window and enter it on
-    the new one. If the old machine is gone, write to us and we'll reset it.
+    the new one. If the old machine is gone, write to us and we'll
+    reset the licence.
 
 - id: site
   page: pricing
   question: What counts as a site?
   answer: >-
     One company or organisation in one location, up to 50 people. If you have
-    more people or several offices, get in touch and we'll agree a fair price.
+    more people or several offices, get in touch and we'll agree a price.
 
 - id: refunds
   page: pricing
   question: Can I get a refund?
   answer: >-
     Yes, within 30 days of buying, for any reason. Reply to your receipt email
-    and say so.
+    to ask for one.

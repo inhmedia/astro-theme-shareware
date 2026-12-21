@@ -10,7 +10,6 @@
   audience: For personal and non-commercial use, on as many of your own machines as you like.
   includes:
     - Every feature in the app and the command line
-    - Nothing expires and nothing is locked
     - A small “Unregistered” note in the status bar
     - Help from other users in the issue tracker
   cta:
@@ -37,11 +36,10 @@
   price: 240
   currency: USD
   per: once, per site
-  audience: For everyone at one company or office, up to 50 people.
+  audience: For everyone at one company in one location, up to 50 people.
   includes:
     - Everything in Registered, for the whole site
-    - One licence file for your device management
-    - Shared hawser.toml defaults for every machine
+    - A single licence file for all machines
     - Pay by invoice
   cta:
     label: Get a site licence
